@@ -1,4 +1,7 @@
 Welcome to the setupvncserverubuntu wiki!
 
-## Setting up
-Follow this link: [Setting UP VNC server on Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-20-04)
+## Setting up X-Window / Desktop after installing Ubuntu server
+Follow this link: 
+* [Setting UP VNC server on Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-20-04)
+* [How to Install the Desktop Components (GUI) on an Ubuntu Server](https://www.linuxtrainingacademy.com/install-desktop-on-ubuntu-server/)
+* [How to Install a Desktop (GUI) on an Ubuntu Server](https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu)
