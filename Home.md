@@ -37,7 +37,27 @@ ENV MIBDIRS mibs
 
 CMD ["generate"]
 ```
-5. Create the configuration file called `generator.yml` from [here](https://github.com/prometheus/snmp_exporter/blob/main/generator/generator.yml)
+5. Create the configuration file called `generator.yml` (the example below is for a Juniper switch):
+```
+modules:
+  JUNOS-IF-AL-MIB:
+    # walk: [sysUpTime, interfaces, ifXTable, 1.3.6.1.4.1.2636.3.1.13.1.7]
+    walk: [1.3.6.1.2.1.31.1.1, 1.3.6.1.4.1.2636.3.4]
+    version: 2
+    max_repetitions: 25
+    retries: 3
+    timeout: 10s
+    auth:
+      community: public
+    lookups:
+      - source_indexes: [ifIndex]
+        lookup: ifAlias
+      - source_indexes: [ifIndex]
+        lookup: ifDescr
+      - source_indexes: [ifIndex]
+        # Use OID to avoid conflict with Netscaler NS-ROOT-MIB.
+        lookup: ifName
+```
 > Explanation of the generator.yml format can be found [here](https://github.com/prometheus/snmp_exporter/tree/main/generator#file-format)
 6. When everything is in place, run:
 ```sh
