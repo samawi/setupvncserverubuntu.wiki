@@ -13,3 +13,6 @@ Welcome to the setupvncserverubuntu wiki!
 * [MONITORING LINUX HOST METRICS WITH THE NODE EXPORTER](https://prometheus.io/docs/guides/node-exporter/)
 * [Setup a Prometheus Node exporter on Ubuntu 18.04 Server for the Raspberry PI](https://back2basics.io/2020/04/setup-a-prometheus-node-exporter-on-ubuntu-18-04-server-for-the-raspberry-pi/)
 * [How To Monitor Linux Servers Using Prometheus Node Exporter](https://devopscube.com/monitor-linux-servers-prometheus-node-exporter/)
+
+**SNMP Generator**
+* [SNMP Exporter Config Generator (using Docker)](https://github.com/prometheus/snmp_exporter/tree/main/generator#docker-users)
