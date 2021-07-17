@@ -16,3 +16,4 @@ Welcome to the setupvncserverubuntu wiki!
 
 **SNMP Generator**
 * [SNMP Exporter Config Generator (using Docker)](https://github.com/prometheus/snmp_exporter/tree/main/generator#docker-users)
+* [Use this Dockerfile](https://github.com/prometheus/snmp_exporter/blob/main/generator/Dockerfile)
