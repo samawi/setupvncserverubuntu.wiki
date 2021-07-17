@@ -45,3 +45,4 @@ docker run -ti \
   -v "${PWD}:/opt/" \
   snmp-generator generate
 ```
+> Note: next time when you change `generator.yml` or add new mibs, just run `docker run -ti -v "${PWD}:/opt/" snmp-generator generate`
