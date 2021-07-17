@@ -16,4 +16,32 @@ Welcome to the setupvncserverubuntu wiki!
 
 **SNMP Generator**
 * [SNMP Exporter Config Generator (using Docker)](https://github.com/prometheus/snmp_exporter/tree/main/generator#docker-users)
-* [Use this Dockerfile](https://github.com/prometheus/snmp_exporter/blob/main/generator/Dockerfile)
+* Step:
+1. create new directory (`mkdir snmp-generator`)
+2. create mib directory (`mkdir mibs`)
+3. copy your mibs into the `mibs` directory
+4. create a dockerfile:
+```
+FROM golang:latest
+
+RUN apt-get update && \
+    apt-get install -y libsnmp-dev p7zip-full unzip && \
+    go install github.com/prometheus/snmp_exporter/generator@latest
+
+WORKDIR "/opt"
+
+ENTRYPOINT ["/go/bin/generator"]
+
+ENV MIBDIRS mibs
+
+CMD ["generate"]
+```
+5. Create the configuration file called `generator.yml` from [here](https://github.com/prometheus/snmp_exporter/blob/main/generator/generator.yml)
+> Explanation of the generator.yml format can be found [here](https://github.com/prometheus/snmp_exporter/tree/main/generator#file-format)
+6. When everything is in place, run:
+```sh
+docker build -t snmp-generator .
+docker run -ti \
+  -v "${PWD}:/opt/" \
+  snmp-generator generate
+```
