@@ -20,7 +20,7 @@ Welcome to the setupvncserverubuntu wiki!
 1. create new directory (`mkdir snmp-generator`)
 2. create mib directory (`mkdir mibs`)
 3. copy your mibs into the `mibs` directory
-4. create a dockerfile:
+4. create a file called `Dockerfile`:
 ```
 FROM golang:latest
 
